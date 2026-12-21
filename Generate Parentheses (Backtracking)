@@ -1,0 +1,37 @@
+
+//Generate Parentheses (Backtracking)
+#include <iostream>
+#include <vector>
+#include <string>
+
+void backtrack(std::vector<std::string>& result, std::string current, int open, int close, int max) {
+    if (current.length() == max * 2) {
+        result.push_back(current);
+        return;
+    }
+    
+    if (open < max) {
+        backtrack(result, current + "(", open + 1, close, max);
+    }
+    if (close < open) {
+        backtrack(result, current + ")", open, close + 1, max);
+    }
+}
+
+std::vector<std::string> generateParenthesis(int n) {
+    std::vector<std::string> result;
+    backtrack(result, "", 0, 0, n);
+    return result;
+}
+
+int main() {
+    int pairs = 3;
+    auto combinations = generateParenthesis(pairs);
+    
+    std::cout << "Valid Combinations for " << pairs << " pairs:\n";
+    for (const std::string& str : combinations) {
+        std::cout << str << "\n";
+    }
+    return 0;
+}
+
